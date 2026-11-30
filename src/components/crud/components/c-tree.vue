@@ -18,6 +18,7 @@
       :fieldNames="config.replaceField"
       @select="onSelectHandle"
     />
+    <a-empty v-else class="mt40" />
   </div>
 </template>
 

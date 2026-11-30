@@ -18,12 +18,12 @@
       :fieldNames="config.replaceField"
       @select="onSelectHandle"
     />
-    <a-empty v-else class="mt40" />
+    <a-empty v-else class="mt40" :image="Empty.PRESENTED_IMAGE_SIMPLE" />
   </div>
 </template>
 
 <script setup lang="ts">
-import type { TreeProps } from 'antdv-next'
+import { Empty, type TreeProps } from 'antdv-next'
 import { isNotEmpty } from '@/utils/index'
 import { crudRequest } from '../utils/request'
 import type { CrudRecord, TreeConfig } from '../types'

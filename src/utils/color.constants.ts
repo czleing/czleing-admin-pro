@@ -40,3 +40,6 @@ export const colorsPurple: string[] = ['#590564', '#480674', '#471085', '#531dab
 
 /** 洋红色系颜色列表 */
 export const colorsMagenta: string[] = ['#520339', '#780650', '#9e1068', '#c41d7f', '#eb2f96', '#f759ab', '#ff85c0', '#ffadd2', '#ffd6e7', '#fff0f6']
+
+/** 用于自定义主题色的 24 种颜色 */
+export const colorsTheme: string[] = ['#eb2fb3', '#ec7fd1', '#f88ec0', '#f84b54', '#f1848a', '#fa8c16', '#f1ae60', '#f8cb00', '#aed15d', '#40d640', '#81dd81', '#10b981', '#13c2c2', '#6acccc', '#0EA5E9', '#6bb9dd', '#1677ff', '#6d9bdd', '#6366F1', '#6143e4', '#722ed1', '#9d78d1', '#A855F7', '#b21aee']

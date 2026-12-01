@@ -28,11 +28,15 @@
           <div v-if="settingStore.theme.isDiy">
             <div class="theme-diy flex-y pl15">
               <!-- 主色选择 -->
-              <div class="flex-x-around gap2 mb8">
-                <span v-for="color in colorsRainbow" :key="color" class="color-box pointer" :style="{ backgroundColor: color }" @click="settingStore.theme.token.colorPrimary = color" />
-              </div>
-              <div class="flex-x-around gap2 mb8">
-                <span v-for="color in colorsTypeBar" :key="color" class="color-box pointer" :style="{ backgroundColor: color }" @click="settingStore.theme.token.colorPrimary = color" />
+              <div class="flex-x-around flex-wrap gap8 mb8">
+                <span
+                  v-for="color in colorsTheme"
+                  :key="color"
+                  class="color-box pointer"
+                  :class="{'is-selected': color === settingStore.theme.token.colorPrimary}"
+                  :style="{ backgroundColor: color }"
+                  @click="setThemeColor(color)"
+                />
               </div>
               <div v-for="[key, value] in Object.entries(settingStore.theme.token)" :key="key" class="">
                 <div class="theme-diy__item flex-x-between gap10">
@@ -42,7 +46,8 @@
                       {{ $t('frame.usePrimaryColor') }}
                     </span>
                   </div>
-                  <input :type="key.startsWith('color') ? 'color' : 'text'" :value="value" class="value" @input="e => handleTokenChange(e, key)">
+                  <a-color-picker v-if="key.startsWith('color')" :value="settingStore.theme.token[key]" @change="value => handleTokenChange(value.toHexString(), key)" />
+                  <input v-else type="text" :value="value" class="value" @input="e => handleTokenChange(e.target.value, key)">
                 </div>
               </div>
             </div>
@@ -229,8 +234,7 @@ import Field from './field.vue'
 import Left from './icons/left.vue'
 import TopLeft from './icons/top-left.vue'
 import Top from './icons/top.vue'
-import { colorsGolden, colorsGreen, colorsRainbow, colorsTypeBar } from '@/utils/color.constants.js'
-
+import { colorsTheme } from '@/utils/color.constants.js'
 
 const settingStore = useSettingStore()
 settingStore.watchSysMode()
@@ -328,11 +332,15 @@ const onSwitchPageTitleChange = (checked) => {
   document.title = (checked ? route.meta?.title + ' | ' : '') + settings.websiteInfo.systemName
 }
 let timer = null
-const handleTokenChange = (e, key) => {
+const handleTokenChange = (value, key) => {
   clearTimeout(timer)
   timer = setTimeout(() => {
-    settingStore.theme.token[key] = e.target.value
-  }, 2000)
+    settingStore.theme.token[key] = value
+  }, 1500)
+}
+const setThemeColor = (color) => {
+  settingStore.theme.token.colorPrimary = color
+  settingStore.theme.token.colorInfo = color
 }
 const onModeChange = async (e, newMode) => {
   if (newMode === mode.value) return
@@ -404,6 +412,9 @@ watch(
       border-color: var(--ant-colorBorderSecondary);
       background-color: var(--ant-colorBgContainer);
     }
+  }
+  .is-selected {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ant-colorPrimary) 30%, transparent);
   }
 }
 </style>

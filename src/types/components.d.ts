@@ -21,6 +21,7 @@ declare module 'vue' {
     ACheckbox: typeof import('antdv-next')['Checkbox']
     ACheckboxGroup: typeof import('antdv-next')['CheckboxGroup']
     ACol: typeof import('antdv-next')['Col']
+    AColorPicker: typeof import('antdv-next')['ColorPicker']
     AConfigProvider: typeof import('antdv-next')['ConfigProvider']
     ADivider: typeof import('antdv-next')['Divider']
     ADrawer: typeof import('antdv-next')['Drawer']

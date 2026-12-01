@@ -28,7 +28,7 @@
           <div v-if="settingStore.theme.isDiy">
             <div class="theme-diy flex-y pl15">
               <!-- 主色选择 -->
-              <div class="flex-x-around flex-wrap gap8 mb8">
+              <div class="grid cols12 gap8 mb8">
                 <span
                   v-for="color in colorsTheme"
                   :key="color"

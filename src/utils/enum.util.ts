@@ -21,6 +21,7 @@ export interface EnumItem<Id extends string | number = string | number> {
   name: string | number
   disabled: boolean
   class?: string
+  className?: string
   data: Record<string, unknown>
   key: Id
   value: Id
@@ -67,6 +68,7 @@ export function Enum<Id extends string | number>(id: Id, name?: string, extra?: 
     name: displayName,
     disabled,
     class: _class,
+    className: _class,
     data: _data,
     key: id,
     value: id,

@@ -12,6 +12,8 @@ import axios from '@/api'
 export interface RawDictItem {
   dictValue: string | number
   dictLabel: string
+  cssClass?: string
+  tagType?: string
   [key: string]: unknown
 }
 
@@ -21,6 +23,7 @@ export interface DictItem extends RawDictItem {
   name: string
   label: string
   value: string | number
+  className?: string
 }
 
 /** 单个字典类型的加载配置 */
@@ -91,6 +94,7 @@ export const useDictStore = defineStore('dict', () => {
             name: item.dictLabel,
             label: item.dictLabel,
             value: item.dictValue,
+            className: item.cssClass
           }))
           if (isLatest()) {
             dictMap[type] = dicts

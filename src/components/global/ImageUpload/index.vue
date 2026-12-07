@@ -4,24 +4,34 @@
 -->
 <template>
   <div class="image-upload">
-    <a-upload
-      v-model:file-list="fileList"
-      list-type="picture-card"
-      :action="uploadUrl"
-      :headers="headers"
-      :max-count="maxCount"
-      :accept="accept"
-      :disabled="disabled"
-      :before-upload="beforeUploadHandle"
-      v-bind="{ ...$attrs, onChange: undefined }"
-      @change="onChangeHandle"
-      @preview="previewHandle"
+    <a-config-provider
+      :theme="{
+        components: {
+          Upload: {
+            pictureCardSize: sizeMap[currSize]
+          }
+        }
+      }"
     >
-      <div v-if="!disabled && fileList.length < maxCount">
-        <PlusOutlined class="font20" />
-        <div class="mt8">{{ btnText }}</div>
-      </div>
-    </a-upload>
+      <a-upload
+        v-model:file-list="fileList"
+        list-type="picture-card"
+        :action="uploadUrl"
+        :headers="headers"
+        :max-count="maxCount"
+        :accept="accept"
+        :disabled="disabled"
+        :before-upload="beforeUploadHandle"
+        v-bind="{ ...$attrs, onChange: undefined }"
+        @change="onChangeHandle"
+        @preview="previewHandle"
+      >
+        <div v-if="!disabled && fileList.length < maxCount" :class="gapClassMap[currSize]">
+          <PlusOutlined class="em12" />
+          <div>{{ btnText }}</div>
+        </div>
+      </a-upload>
+    </a-config-provider>
     <CModal ref="previewModal">
       <img :src="previewUrl" style="max-width: 100%;display:block;margin:0 auto;">
       <template #footer>
@@ -39,6 +49,7 @@ import { useAuthStore } from '@/stores/auth-store'
 import { byteFormat, getFullUrl } from '@/utils/index'
 import { message, Upload } from 'antdv-next'
 import type { UploadFile, UploadProps } from 'antdv-next'
+import { useSettingStore } from '@/stores/setting-store'
 
 /** 上传文件项，额外保存文件路径 */
 interface UploadItem extends UploadFile {
@@ -72,6 +83,8 @@ const props = defineProps({
     type: String,
     default: 'image/*'
   },
+  /** 上传按钮大小，可选值：default | small | large */
+  size: String,
   // 上传按钮文字
   btnText: {
     type: String,
@@ -84,6 +97,7 @@ const props = defineProps({
   }
 })
 const authStore = useAuthStore()
+const settingStore = useSettingStore()
 // 文件上传地址
 const uploadUrl = import.meta.env.VITE_APP_BASE_API + '/oss/upload'
 const headers = { Authorization: 'Bearer ' + authStore.token }
@@ -92,6 +106,22 @@ const headers = { Authorization: 'Bearer ' + authStore.token }
 const fileList = ref<UploadItem[]>([])
 // 文件大小限制格式化字符串
 const maxFileSize = computed(() => byteFormat(props.fileSize << 10))
+const currSize = computed(() => props.size || settingStore.componentSize || 'default')
+
+const sizeMap: Record<string, number> = {
+  default: 80,
+  medium: 80,
+  middle: 80,
+  small: 60,
+  large: 100
+}
+const gapClassMap: Record<string, string> = {
+  default: 'flex-y-center gap5',
+  medium: 'flex-y-center gap5',
+  middle: 'flex-y-center gap5',
+  small: 'flex-y-center em09 gap4',
+  large: 'flex-y-center gap8'
+}
 
 watch(
   () => props.value,  

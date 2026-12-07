@@ -1,6 +1,6 @@
 <!-- 切换明暗色系相关 -->
 <template>
-  <a-tooltip placement="top" :title="$t('frame.themeMode')">
+  <a-tooltip placement="bottom" :title="$t('frame.themeMode')">
     <div class="mode-switch pointer" @click="changeMode">
       <div class="stars" />
       <div class="sun-moon" />

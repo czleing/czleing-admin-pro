@@ -1,6 +1,6 @@
 <template>
   <div class="header-setting">
-    <a-tooltip placement="top" :title="$t('frame.themeSetting')">
+    <a-tooltip placement="bottom" :title="$t('frame.themeSetting')">
       <SettingOutlined class="font18" @click="openSetting" />
     </a-tooltip>
     <CModal ref="settingModal" :title="$t('frame.setting')" width="420" mode="drawer" :footer="null">

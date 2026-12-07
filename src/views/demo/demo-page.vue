@@ -852,6 +852,7 @@ const modalConfig = computed<ModalConfig>(() => ({
           // valueType: 'String', // 值类型，文件对象数组，或图片地址逗号分隔字符串 Array | String
           // maxCount: 10, // 文件数量限制
           // fileSize: 1024 * 10, // 文件大小限制，单位KB
+          // size: 'small', // 组件大小，可选值: default | small | large
           // btnText: '上传图片', // 上传按钮文字
           // accept: 'image/*',
           // disabled: false,
